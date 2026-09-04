@@ -132,7 +132,7 @@ function openLightbox(scene) {
     scene.description ||
     "Cinematic sequence rendered through the INFINITY‑CORE‑ENGINE pipeline.";
 
-  (scene.tags || []).forEach((tag) => {}
+  (scene.tags || []).forEach((tag) => {});
 
 function createSceneCard(scene) {
   const card = document.createElement("article");
@@ -285,3 +285,5 @@ function setupParallax() {
 
 fetchScenes();
 setupParallax();
+
+}
