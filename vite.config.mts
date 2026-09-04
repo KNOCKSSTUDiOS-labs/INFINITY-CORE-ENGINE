@@ -9,12 +9,7 @@ export default defineConfig({
     minify: 'terser',
     rollupOptions: {
       output: {
-        manualChunks: {
-          'react-vendor': ['react', 'react-dom'],
-          'animation': ['framer-motion'],
-          'audio': ['tone'],
-          'state': ['zustand'],
-        },
+        manualChunks(id) { if (id.includes("node_modules")) return "vendor"; },
       },
     },
   },

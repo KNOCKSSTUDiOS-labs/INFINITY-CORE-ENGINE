@@ -49,7 +49,7 @@ export class SoundEngine {
 
   // Status indicator beep
   playBeep(frequency: number = 800, duration: number = 0.1) {
-    const beep = new Tone.Sine(frequency).connect(this.volume);
+    const beep = new Tone.sine(frequency).connect(this.volume);
     beep.start();
     Tone.Transport.scheduleOnce(() => {
       beep.stop();

@@ -13,11 +13,11 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
+    "framer-motion": "^10.16.16",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "zustand": "^4.5.0",
-    "framer-motion": "^10.16.16",
-    "tone": "^14.8.49"
+    "tone": "^14.8.49",
+    "zustand": "^4.5.0"
   },
   "devDependencies": {
     "@types/react": "^18.3.3",
@@ -27,7 +27,8 @@
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-react": "^7.34.0",
     "prettier": "^3.3.2",
-    "vite": "^5.2.0",
-    "typescript": "^5.4.5"
+    "terser": "^5.51.2",
+    "typescript": "^5.4.5",
+    "vite": "^8.2.2"
   }
 }
