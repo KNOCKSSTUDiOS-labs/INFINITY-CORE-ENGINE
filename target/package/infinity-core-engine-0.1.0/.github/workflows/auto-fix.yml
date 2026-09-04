@@ -1,0 +1,37 @@
+name: Auto Fix Code
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  autofix:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run format 2>/dev/null || true
+      - run: npm run lint:fix 2>/dev/null || true
+
+      - run: |
+          if git diff --quiet; then
+            echo "No changes needed"
+          else
+            git config user.name "INFINITY-CORE-AUTO-FIX"
+            git config user.email "bot@knocksstudios.com"
+            git add -A
+            git commit -m "chore: auto-fix formatting and linting"
+            git push
+          fi

@@ -1,0 +1,7 @@
+[wsl2]
+kernel=C:\\Users\\KNOCKSSTUDiOS\\INFINITY-CORE-ENGINE\\kernel\\vmlinux
+processors=8
+memory=12GB
+swap=4GB
+localhostForwarding=true
+guiApplications=true
