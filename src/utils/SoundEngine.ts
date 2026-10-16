@@ -49,10 +49,15 @@ export class SoundEngine {
 
   // Status indicator beep
   playBeep(frequency: number = 800, duration: number = 0.1) {
-    const beep = new Tone.sine(frequency).connect(this.volume);
-    beep.start();
+    const osc = new Tone.Oscillator(frequency, 'sine').connect(this.volume);
+    osc.start();
     Tone.Transport.scheduleOnce(() => {
-      beep.stop();
+      osc.stop();
+      try {
+        (osc as unknown as { dispose?: () => void }).dispose?.();
+      } catch (e) {
+        /* ignore */
+      }
     }, `+${duration}`);
   }
 
@@ -90,7 +95,7 @@ export class SoundEngine {
   playAmbient() {
     const now = Tone.now();
     const notes = ['C2', 'E2', 'G2', 'C3'];
-    
+
     notes.forEach((note, i) => {
       Tone.Transport.scheduleOnce(() => {
         this.synth.triggerAttackRelease(note, '2n');
@@ -100,31 +105,22 @@ export class SoundEngine {
 
   // Click sound
   playClick() {
-    const osc = new Tone.Oscillator({
-      frequency: 1200,
-      type: 'square',
-    }).connect(this.volume);
-
-    const env = new Tone.Envelope({
-      attack: 0.001,
-      decay: 0.05,
-      sustain: 0,
-      release: 0.01,
-    });
-
-    env.connect(osc.frequency);
-    osc.start();
-    env.trigger();
-
-    Tone.Transport.scheduleOnce(() => {
-      osc.stop();
-    }, '+0.05');
+    const mem = new Tone.MembraneSynth().connect(this.volume);
+    mem.triggerAttackRelease('C2', '16n');
+    // dispose after short delay
+    setTimeout(() => {
+      try {
+        (mem as unknown as { dispose?: () => void }).dispose?.();
+      } catch (e) {
+        /* ignore */
+      }
+    }, 500);
   }
 
   // Startup sequence
   async playStartupSequence() {
     await this.initialize();
-    
+
     this.playBootSound();
     Tone.Transport.scheduleOnce(() => {
       this.playBeep(1000, 0.15);
